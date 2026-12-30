@@ -1,26 +1,301 @@
 @import "tailwindcss";
 
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Locked Brand Palette — Fresh Lemon */
+  --lms-primary: #166534;
+  --lms-primary-hover: #14532d;
+  --lms-primary-soft: #edf7ee;
+  --lms-primary-border: #bbf7d0;
+  --lms-primary-text: #166534;
+  --lms-secondary: #15803d;
+  --lms-accent: #facc15;
+  --lms-accent-text: #713f12;
+  --lms-accent-soft: #fefce8;
+  --lms-dark: #14201a;
+  --lms-dark-mid: #166534;
+  --lms-dark-end: #1d3528;
+  --lms-bg: #fafdf5;
+  --lms-hero-top: #fafdf5;
+  --lms-surface: #f2f7ec;
+  --lms-glow-1: rgba(250, 204, 21, 0.22);
+  --lms-glow-2: rgba(22, 101, 52, 0.14);
+
+  /* Global defaults mapped to Fresh Lemon */
+  --background: #fafdf5;
+  --surface: #f2f7ec;
+  --foreground: #14201a;
+  --muted: #3d4d44;
+  --brand-blue: #166534;
+  --brand-purple: #166534;
+  --brand-orange: #facc15;
+  --brand-navy: #14201a;
+  --border-subtle: rgba(20, 32, 26, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
+/* Body & lesson text: Inter, 16px, weight 400, line-height 1.6 */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Headings: Plus Jakarta Sans, 700 or 800 */
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+}
+
+h3,
+h4 {
+  font-weight: 700;
+}
+
+/* Buttons & menus: Inter, 14-16px, weight 600 */
+nav a,
+button {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+}
+
+/* Code blocks: JetBrains Mono, 14-15px, weight 400 */
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+/* Accessible focus outlines */
+:where(a:any-link, button, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--lms-primary);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility (preserves screen reader accessibility) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Horizontal tablist edge fades with scroll-driven animation */
+.tablist-scroller {
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: 2.5rem;
+  --fade-size: 2.5rem;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+}
+
+.tablist-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .tablist-scroller {
+    animation: reveal-fade-start linear both, hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+/* Non-color active indicator on tabs (WCAG 1.4.1) */
+.feature-tab {
+  position: relative;
+}
+
+.feature-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  inset-block-end: 0;
+  border-block-end: 3px solid var(--lms-primary);
+  border-radius: 9999px;
+}
+
+/* Carousel track with snap and contained horizontal overscroll */
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Scroll reveal helper: starts visible for reduced motion or no-JS */
+.reveal-item {
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth panel entry on tab switch */
+@media (prefers-reduced-motion: no-preference) {
+  .panel-enter {
+    animation: panelFadeUp 0.28s ease-out both;
+  }
+}
+
+@keyframes panelFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Marquee ticker animation (respects reduced-motion and pause toggle) */
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-running {
+    animation: marqueeSlide 28s linear infinite;
+  }
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+/* Subtle architectural dot grid for LMS Hero & dark bands */
+.lms-dot-grid {
+  background-image: radial-gradient(rgba(20, 32, 26, 0.085) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.lms-dot-grid-dark {
+  background-image: radial-gradient(rgba(250, 253, 245, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Subtle shimmer sweep for hero pill / highlighted badges */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.shimmer-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shimmer-badge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      110deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 100%
+    );
+    animation: shimmerSweep 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
 }
