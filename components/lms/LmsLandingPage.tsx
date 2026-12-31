@@ -2,6 +2,7 @@
 
 import React from "react";
 import { MotionConfig } from "framer-motion";
+import { GsapPageEffects } from "@/components/motion/GsapPageEffects";
 import {
   BackToTopButton,
   ScrollProgressBar,
@@ -20,6 +21,7 @@ export function LmsLandingPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-[#fafdf5] text-[#14201a]">
+        <GsapPageEffects />
         <ScrollProgressBar colorClass="bg-[linear-gradient(to_right,#166534,#facc15)]" />
         <LmsNavbar />
         <main id="main-content" className="flex-1">

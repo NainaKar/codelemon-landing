@@ -38,13 +38,18 @@ export function LmsJourneyTimeline() {
         aria-hidden="true"
         className="lms-dot-grid-dark pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,black,transparent)]"
       />
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={{ x: [0, 30, 0], opacity: [0.22, 0.34, 0.22] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        style={{ backgroundColor: "var(--lms-primary)" }}
-        className="pointer-events-none absolute -top-28 left-1/4 h-72 w-72 rounded-full blur-3xl"
-      />
+        data-gsap-parallax="24"
+        className="pointer-events-none absolute -top-28 left-1/4"
+      >
+        <motion.div
+          animate={{ x: [0, 30, 0], opacity: [0.22, 0.34, 0.22] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          style={{ backgroundColor: "var(--lms-primary)" }}
+          className="h-72 w-72 rounded-full blur-3xl"
+        />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
@@ -57,6 +62,7 @@ export function LmsJourneyTimeline() {
             </p>
             <h2
               id="how-heading"
+              data-gsap-heading
               className="mt-2.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem]"
             >
               Your Path from Learning to Placement

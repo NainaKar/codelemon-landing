@@ -51,6 +51,7 @@ export function LmsContactSection() {
               </p>
               <h2
                 id="contact-heading"
+                data-gsap-heading
                 className="mt-2.5 text-3xl font-extrabold tracking-tight text-[#14201a] sm:text-4xl lg:text-[2.65rem]"
               >
                 Get in Touch With Codelemon
@@ -59,7 +60,7 @@ export function LmsContactSection() {
                 Have questions about student preparation, recruiter hiring, or onboarding your college placement cell? Send an inquiry or open the live platform directly.
               </p>
 
-              <div className="mt-8 space-y-3.5">
+              <div data-gsap-stagger className="mt-8 space-y-3.5">
                 {[
                   {
                     Icon: Users,
@@ -84,6 +85,7 @@ export function LmsContactSection() {
                 ].map(({ Icon, title, desc }) => (
                   <motion.div
                     key={title}
+                    data-gsap-item
                     whileHover={{ x: 4 }}
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
                   >
@@ -291,28 +293,41 @@ export function LmsContactSection() {
             }}
             className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.25rem] px-6 py-16 text-center text-white shadow-2xl shadow-slate-900/20 transition-all duration-300 sm:px-12 sm:py-20"
           >
-            {/* Ambient drifting orbs inside banner */}
-            <motion.div
+            {/* Ambient drifting orbs inside banner (scrubbed parallax via GSAP) */}
+            <div
               aria-hidden="true"
-              animate={{ x: [0, 36, 0], y: [0, -24, 0] }}
-              transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-              style={{ backgroundColor: "var(--lms-primary)" }}
-              className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full opacity-35 blur-3xl"
-            />
-            <motion.div
+              data-gsap-parallax="22"
+              className="pointer-events-none absolute -left-20 -top-20"
+            >
+              <motion.div
+                animate={{ x: [0, 36, 0], opacity: [0.28, 0.42, 0.28] }}
+                transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+                style={{ backgroundColor: "var(--lms-primary)" }}
+                className="h-64 w-64 rounded-full blur-3xl"
+              />
+            </div>
+            <div
               aria-hidden="true"
-              animate={{ x: [0, -28, 0], y: [0, 20, 0] }}
-              transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-              style={{ backgroundColor: "var(--lms-accent)" }}
-              className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full opacity-25 blur-3xl"
-            />
+              data-gsap-parallax="-20"
+              className="pointer-events-none absolute -bottom-24 -right-16"
+            >
+              <motion.div
+                animate={{ x: [0, -28, 0], opacity: [0.22, 0.34, 0.22] }}
+                transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
+                style={{ backgroundColor: "var(--lms-accent)" }}
+                className="h-64 w-64 rounded-full blur-3xl"
+              />
+            </div>
             <div
               aria-hidden="true"
               className="lms-dot-grid-dark pointer-events-none absolute inset-0 opacity-35"
             />
 
             <div className="relative z-10">
-              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+              <h2
+                data-gsap-heading
+                className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
+              >
                 Start Learning &amp; Preparing With Codelemon Today
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-base text-white/85">
@@ -323,7 +338,7 @@ export function LmsContactSection() {
                   href={EXTERNAL_URLS.getStarted}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-slate-900 shadow-xl transition-colors hover:bg-slate-100"
+                  className="shimmer-badge inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-[#14201a] shadow-xl transition-colors hover:bg-[#fafdf5]"
                 >
                   <span>Get Started Free</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

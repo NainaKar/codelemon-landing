@@ -61,6 +61,7 @@ export function LmsToolsShowcase() {
             </p>
             <h2
               id="lms-tools-heading"
+              data-gsap-heading
               className="mt-2.5 text-3xl font-extrabold tracking-tight text-[#14201a] sm:text-4xl lg:text-[2.65rem]"
             >
               Everything Learners Need to Get Job-Ready

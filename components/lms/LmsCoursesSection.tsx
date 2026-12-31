@@ -41,6 +41,7 @@ export function LmsCoursesSection() {
               </p>
               <h2
                 id="courses-heading"
+                data-gsap-heading
                 className="mt-2.5 text-3xl font-extrabold tracking-tight text-[#14201a] sm:text-4xl lg:text-[2.65rem]"
               >
                 Featured Courses &amp; Exam Prep
@@ -104,7 +105,10 @@ export function LmsCoursesSection() {
                 }}
                 className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl hover:shadow-slate-900/10"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <div
+                  data-gsap-image-reveal
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100"
+                >
                   <Image
                     src={course.imageSrc}
                     alt={course.imageAlt}

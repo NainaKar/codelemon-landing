@@ -47,6 +47,7 @@ export function LmsReviewsSection() {
               </p>
               <h2
                 id="reviews-heading"
+                data-gsap-heading
                 className="mt-2.5 text-3xl font-extrabold tracking-tight text-[#14201a] sm:text-4xl lg:text-[2.65rem]"
               >
                 Learner, Recruiter &amp; Campus Reviews
@@ -205,10 +206,14 @@ export function LmsReviewsSection() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </motion.a>
             </div>
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div
+              data-gsap-stagger
+              className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3"
+            >
               {JOB_FEED_SLOTS.map((slot) => (
                 <motion.a
                   key={slot.id}
+                  data-gsap-item
                   whileHover={{ y: -4 }}
                   transition={{ type: "spring", stiffness: 360, damping: 28 }}
                   href={slot.ctaHref}
